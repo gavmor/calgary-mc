@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calgary-mc"
+version = "0.1.0"
+description = "Procedural converter: City of Calgary 3D building data -> Minecraft schematics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "requests>=2.31",
+    "numpy>=1.26",
+    "shapely>=2.0",
+    "scipy>=1.11",
+    "mcschematic>=1.2",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "nbtlib>=2.0"]
+
+[project.scripts]
+calgary-mc = "calgary_mc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["calgary_mc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

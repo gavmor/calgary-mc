@@ -1,0 +1,45 @@
+{
+  "bbox": [
+    51.046,
+    51.054,
+    -114.078,
+    -114.062
+  ],
+  "place": "downtown",
+  "scale": 1.0,
+  "palette": "default",
+  "terrain_mode": "interpolated",
+  "fetched_rows": 282,
+  "skipped_rows": 0,
+  "from_cache": false,
+  "buildings_converted": 282,
+  "buildings_skipped_too_small": 0,
+  "width": 1120,
+  "length": 891,
+  "height": 247,
+  "min_building_h_m": 1.43,
+  "max_building_h_m": 243.16,
+  "min_ground_m": 1041.98,
+  "max_ground_m": 1049.32,
+  "block_counts": {
+    "terrain": 4486802,
+    "building": 21907372,
+    "total": 26394174
+  },
+  "schematic_path": "calgary-downtown-v1.schem",
+  "schematic_bytes": 1331738,
+  "schematic_palette": [
+    "minecraft:bricks",
+    "minecraft:deepslate_bricks",
+    "minecraft:dirt",
+    "minecraft:glass",
+    "minecraft:grass_block",
+    "minecraft:gray_concrete",
+    "minecraft:light_gray_concrete",
+    "minecraft:quartz_block",
+    "minecraft:stone",
+    "minecraft:white_concrete"
+  ],
+  "preview_path": "calgary-downtown-v1-preview.png",
+  "cache_file": "/home/hatch/.cache/calgary-mc/cchr-krqg_1369d79a5d9d.json"
+}
