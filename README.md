@@ -9,6 +9,14 @@ preview PNG for a quick visual check.
 Inspired by [Helsinki 3D](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d)
 (the city's digital twin); Calgary's equivalent source is Open Calgary.
 
+![Downtown Calgary, top-down — north up, 1 px = 1 block = 1 m, darker = taller](calgary-downtown-v1-preview.png)
+
+*Downtown Calgary, 282 buildings, 1120 × 891 m, tallest 243 m. The `.schem` for this build is in [Releases](https://github.com/gavmor/calgary-mc/releases) — or build it yourself with the command below.*
+
+![Detail: the downtown tower cluster, cropped from the preview above](calgary-downtown-detail.png)
+
+*Detail: the tower cluster in the centre of downtown. Dark red is the tallest towers, orange is mid-rise, pale is low-rise, green is terrain.*
+
 ## Data source & attribution
 
 - **City of Calgary, Open Calgary — "3D Buildings - Citywide"**,
@@ -51,6 +59,14 @@ python3 -m venv .venv
 Every successful run prints one JSON summary to stdout (bbox, buildings
 fetched/converted, dimensions, height range, output paths); `--summary
 file.json` also writes it to a file.
+
+## Releases
+
+The `.schem` is released, not just committed: pushing a `v*` tag
+(e.g. `v0.1.0`) runs CI, rebuilds the downtown schematic fresh from the
+tagged code, and attaches `calgary-downtown-v1.schem` (plus its preview
+PNG and summary JSON) to the GitHub Release. Download it from
+[Releases](https://github.com/gavmor/calgary-mc/releases).
 
 ## Python API (5 lines)
 

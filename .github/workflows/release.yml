@@ -1,0 +1,41 @@
+name: Release
+
+# Tag a version (e.g. `git tag v0.1.0 && git push origin v0.1.0`) and this
+# rebuilds the downtown schematic fresh in CI and attaches it to the
+# GitHub Release, so the .schem people download is always built from
+# the tagged code — never a stale file committed by hand.
+#
+# Also runnable by hand from the Actions tab (workflow_dispatch).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest tests/ -q
+      - name: Build downtown schematic
+        run: |
+          calgary-mc --place downtown \
+            --out calgary-downtown-v1.schem \
+            --summary calgary-downtown-v1-summary.json
+          ls -lh calgary-downtown-v1.schem calgary-downtown-v1-preview.png calgary-downtown-v1-summary.json
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            calgary-downtown-v1.schem
+            calgary-downtown-v1-preview.png
+            calgary-downtown-v1-summary.json
